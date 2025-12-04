@@ -1,0 +1,11 @@
+streamlit
+python-dotenv
+llama-index-core
+llama-index-llms-ollama
+llama-index-embeddings-ollama
+sqlalchemy
+sqlalchemy-bigquery
+google-cloud-bigquery
+pandas
+dotenv
+tabulate

@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: always
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+  app:
+    build: .
+    container_name: bq-text-to-sql-app
+    depends_on:
+      - ollama
+
+    env_file:
+      - .env
+
+    volumes:
+      - "./keys:/app/keys:ro"
+
+    ports:
+
+      - "8501:8501"
+
+volumes:
+  ollama:
